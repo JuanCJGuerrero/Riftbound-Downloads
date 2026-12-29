@@ -22,6 +22,7 @@ const lore=[
 ['Salvou uma única rosa quando o Palácio de Vidro se partiu.','Saved a single rose when the Glass Palace shattered.'],
 ['Desceu do Sétimo Céu para decidir o destino dos mortais.','Descended from the Seventh Heaven to judge the fate of mortals.']];
 const shots=[['Legião do Firmamento','Host of Heaven'],['Forja das Cinzas','Ashen Forge'],['Lua de Absinto','Wormwood Moon'],['Câmara secreta','Secret chamber'],['Bosque Lunar','Moonlit Grove'],['O mercador','The merchant']];
+const notes194=["O Abismo cooperativo ganhou ondas que se ajustam ao grupo e ataques mais espaçados. Segure F para reanimar um aliado em 1,8 s ou chame outra pessoa para reduzir o tempo a 0,9 s. Quem volta ganha 4 s de proteção. Há três novas cartas de resgate, efeitos em pixel art e estatísticas de rede na tecla B. Todos na sala precisam usar a versão 1.9.4.","Co-op Abyss now adjusts waves to your party and spaces out incoming attacks. Hold F to revive an ally in 1.8 seconds, or team up to cut it to 0.9 seconds. Revived allies get 4 seconds of protection. Discover three new rescue cards, pixel art effects and network stats with B. Everyone in the room needs version 1.9.4."];
 const notes=['Seis novos guardiões se juntam à expedição. A Anja recebe um novo tema, Sétimo Céu. O jogo chega a 18 personagens e 227 cartas, com ajustes de progressão, mudanças na loja e novas salas secretas.','Six new guardians join the expedition. The Angel gets a new theme, Seventh Heaven. Discover 18 characters and 227 cards, revised progression, a reworked shop and new secret chambers.'];
 let lang=0,selected=0,shot=0,song=0,releases=[],castAt=0;
 try{lang=Number(localStorage.getItem('rb-lang')==='1')}catch{}
@@ -115,12 +116,12 @@ $('theme').onclick=()=>listen(songFor(selected));
 $('prevSong').onclick=()=>listen(song-1,true);$('nextSong').onclick=()=>listen(song+1,true);
 $('tracks').onchange=e=>listen(Number(e.target.value),true);
 function updates(){
- const list=releases.length?releases:[{tag_name:'v1.9.3'}];
+ const list=releases.length?releases:[{tag_name:'v1.9.4'}];
  $('updates').replaceChildren();
  list.slice(0,6).forEach((r,i)=>{
   const box=document.createElement('details'),heading=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');
   heading.textContent='Riftbound '+r.tag_name+(i?'':'  •  '+t(['Versão atual','Current release']));
-  p.textContent=r.tag_name==='v1.9.3'?t(notes):(r.body||'').replace(/[#*`]/g,'').slice(0,1800);
+  p.textContent=r.tag_name==='v1.9.4'?t(notes194):r.tag_name==='v1.9.3'?t(notes):(r.body||'').replace(/[#*`]/g,'').slice(0,1800);
   a.textContent=t(['Notas da versão ↗','Release notes ↗']);a.href=repo+'/releases/tag/'+encodeURIComponent(r.tag_name);a.className='textbtn';
   box.open=i===0;box.append(heading,p,a);$('updates').append(box);
  });
