@@ -28,6 +28,7 @@ const lore=[
 ['Acordou quando a sombra da fenda cobriu o sol da necrópole.','He awoke when the rift cast a shadow over the sunlit necropolis.'],
 ['Conhece o caminho de volta até para quem já se perdeu no vazio.','He knows the way home even for those lost to the void.']];
 const shots=[['Legião do Firmamento','Host of Heaven'],['Forja das Cinzas','Ashen Forge'],['Lua de Absinto','Wormwood Moon'],['Câmara secreta','Secret chamber'],['Bosque Lunar','Moonlit Grove'],['O mercador','The merchant']];
+const notes202=["Os 48 caminhos dos 24 guardiões foram rebalanceados. A cura em área passou de 14 para 8 PV, a proteção de 1 para 0,6 segundo e a lentidão de 3 para 2 segundos. A torre auxiliar dura 4 segundos. O mercador bloqueia a compra de carga enquanto a suprema está em recarga. Para jogar em grupo, todos devem usar a 2.0.2.","All 48 paths across 24 guardians have been rebalanced. Area healing dropped from 14 to 8 HP, protection from 1 to 0.6 seconds, and slow duration from 3 to 2 seconds. The extra turret lasts 4 seconds. The merchant blocks charge purchases while your ultimate is on cooldown. Everyone in a party should use 2.0.2."];
 const notes201=["Escolha um dos dois caminhos da habilidade de cada guardião no nível 4 e aprimore-o no nível 9. A 2.0.1 corrige os marcadores dos eventos no Tab, o crédito dos abates em grupo, a fase Eclipse dos chefes e as recompensas do infinito após a vitória. Aperte C para recolher ou reabrir as cartas durante o combate. A preparação das atualizações de rede ficou mais leve para grupos próximos. Todos na sala devem usar a versão 2.0.1.", "Choose one of two skill paths for each guardian at level 4 and upgrade it at level 9. Version 2.0.1 fixes event markers on the Tab map, shared kill credit, the Eclipse boss phase and endless rewards after victory. Press C to hide or show cards during combat. Nearby teammates now share more of the host’s networking work. Everyone in the room must use version 2.0.1."];
 const notes1130=["Lendas da Fenda traz oito guardiões para desbloquear individualmente. Procure a coroa da Princesa nos baús e consulte as pistas na aba Relíquias do Códice. As descobertas ficam salvas mesmo na derrota. Na Maestria, use Rift Shards para comprar melhorias permanentes para cada guardião. Para jogar em grupo, todos devem atualizar para a 1.13.0 pelo menu principal ou baixar o pacote da sua plataforma.", "Legends of the Rift introduces eight guardians to unlock individually. Find the Princess’s crown in chests and look for hints under Relics in the Codex. Discoveries persist even after defeat. Spend Rift Shards in Guardian mastery to buy permanent upgrades for each guardian. For co-op, everyone should update to 1.13.0 from the main menu or download the package for their platform."];
 const notes1112=["Explore cinco regiões com abismos irregulares, lagos e pontes adaptadas às margens. As fortalezas conquistadas dão cobertura por 24 segundos. O elenco agora tem 24 guardiões. Para atualizar de uma versão sem o botão, baixe e extraia o pacote uma vez. Nas próximas versões, use Atualizar e reiniciar no menu principal. Todos na sala devem usar a mesma versão.", "Explore five regions with irregular chasms, lakes and bridges fitted to the shoreline. Captured forts provide covering fire for 24 seconds. Choose from 24 guardians. If your version has no update button, download and extract the package once. For future releases, use Update and restart in the main menu. All players in a room must use the same version."];
@@ -40,7 +41,7 @@ const t=a=>a[lang], audio=$('audio');
 function button(parent,handler){
  const b=document.createElement('button');b.onclick=handler;$(parent).append(b);return b;
 }
-const labels={zoomPreview:["Ampliar prévia da evolução","Expand skill preview"],sound:['Tocar música','Play music'],seek:['Posição','Seek'],tracks:['Faixa','Track'],prevSong:['Faixa anterior','Previous track'],nextSong:['Próxima faixa','Next track'],back:['Anterior','Previous'],next:['Próxima','Next'],expand:['Ampliar captura','Expand screenshot'],lang:['Mudar idioma','Change language']};
+const labels={zoomPreview:["Ampliar tela de evolução","Expand skill selection"],sound:['Tocar música','Play music'],seek:['Posição','Seek'],tracks:['Faixa','Track'],prevSong:['Faixa anterior','Previous track'],nextSong:['Próxima faixa','Next track'],back:['Anterior','Previous'],next:['Próxima','Next'],expand:['Ampliar captura','Expand screenshot'],lang:['Mudar idioma','Change language']};
 const icons=heroes.map((h,i)=>{
  const b=button('roster',()=>choose(i));
  b.innerHTML='<span class="sprite"></span>';
@@ -166,13 +167,13 @@ $('theme').onclick=()=>listen(songFor(selected));
 $('prevSong').onclick=()=>listen(song-1,true);$('nextSong').onclick=()=>listen(song+1,true);
 $('tracks').onchange=e=>listen(Number(e.target.value),true);
 function updates(){
- const list=releases.length?releases:[{tag_name:'v2.0.1'}];
- $('preview').hidden=list[0].tag_name!=='v2.0.1';
+ const list=releases.length?releases:[{tag_name:'v2.0.2'},{tag_name:'v2.0.1'}];
+ $('preview').hidden=list[0].tag_name!=='v2.0.2';
  $('updates').replaceChildren();
  list.slice(0,6).forEach((r,i)=>{
   const box=document.createElement('details'),heading=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');
   heading.textContent='Riftbound '+r.tag_name+(i?'':'  •  '+t(['Versão atual','Current release']));
-  p.textContent=r.tag_name==='v2.0.1'?t(notes201):r.tag_name==='v1.13.0'?t(notes1130):r.tag_name==='v1.11.2'?t(notes1112):r.tag_name==='v1.9.5'?t(notes195):r.tag_name==='v1.9.4'?t(notes194):r.tag_name==='v1.9.3'?t(notes):(r.body||'').replace(/[#*`]/g,'').slice(0,1800);
+  p.textContent=r.tag_name==='v2.0.2'?t(notes202):r.tag_name==='v2.0.1'?t(notes201):r.tag_name==='v1.13.0'?t(notes1130):r.tag_name==='v1.11.2'?t(notes1112):r.tag_name==='v1.9.5'?t(notes195):r.tag_name==='v1.9.4'?t(notes194):r.tag_name==='v1.9.3'?t(notes):(r.body||'').replace(/[#*`]/g,'').slice(0,1800);
   a.textContent=t(['Notas da versão ↗','Release notes ↗']);a.href=repo+'/releases/tag/'+encodeURIComponent(r.tag_name);a.className='textbtn';
   box.open=i===0;box.append(heading,p,a);$('updates').append(box);
  });
@@ -206,7 +207,7 @@ function scrollPage(){
 }
 window.addEventListener('scroll',scrollPage,{passive:true});
 language(lang);scrollPage();
-fetch('https://api.github.com/repos/JuanCJGuerrero/Riftbound-Downloads/releases?per_page=12').then(r=>r.ok?r.json():[]).then(data=>{
+fetch('https://api.github.com/repos/JuanCJGuerrero/Riftbound-Downloads/releases?per_page=15').then(r=>r.ok?r.json():[]).then(data=>{
  releases=data.filter(r=>!r.prerelease&&!r.draft);
  if(releases.length){document.querySelector('.ver').textContent=releases[0].tag_name;updates()}
 }).catch(()=>{});
