@@ -1,17 +1,17 @@
 {
-  "tag_name": "v1.13.0",
+  "tag_name": "v2.0.1",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
       "name": "Riftbound-Windows-x64.zip",
-      "size": 72853380,
-      "digest": "sha256:b13b62cf59a0cf429e6bbb67b2debc6b1f405620f4068abae1bcd67137232373"
+      "size": 72887297,
+      "digest": "sha256:63f72c2199ce119203417b2402b931705ed357f3847ee3e612cb1b37fd6a1462"
     },
     {
       "name": "Riftbound-macOS-Universal.zip",
-      "size": 92850334,
-      "digest": "sha256:ceb2074c6371dd0822b39db1e062b4b8fcd28bdcd01f8d97f2ed1e140e9d9a30"
+      "size": 92883688,
+      "digest": "sha256:67584796450edb6d42b303f42ebb2e7951786591f8826cbc37a361f650ce6c4f"
     }
   ]
 }
