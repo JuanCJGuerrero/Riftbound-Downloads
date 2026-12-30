@@ -20,7 +20,13 @@ const lore=[
 ['Deixou o bastião ao amanhecer para cumprir uma velha promessa.','Left the bastion at dawn to keep an old promise.'],
 ['Escapou do Fosso Escarlate. A fome escapou junto.','Escaped the Scarlet Pit. His hunger escaped with him.'],
 ['Salvou uma única rosa quando o Palácio de Vidro se partiu.','Saved a single rose when the Glass Palace shattered.'],
-['Desceu do Sétimo Céu para decidir o destino dos mortais.','Descended from the Seventh Heaven to judge the fate of mortals.']];
+['Desceu do Sétimo Céu para decidir o destino dos mortais.','Descended from the Seventh Heaven to judge the fate of mortals.'],
+['Conta os golpes pelo número de pétalas que caem da ponte.','Counts his strikes by the petals falling from the bridge.'],
+['Ainda ouve o coração de cada convidado do último baile.','He still hears the heartbeat of every guest at the last ball.'],
+['Sob a armadura, carrega o fogo da primeira ninhada.','Beneath her armor burns the fire of the first brood.'],
+['Seu navio afundou há cem anos. A tripulação ainda atende ao chamado.','His ship sank a century ago. The crew still answers his call.'],
+['Acordou quando a sombra da fenda cobriu o sol da necrópole.','He awoke when the rift cast a shadow over the sunlit necropolis.'],
+['Conhece o caminho de volta até para quem já se perdeu no vazio.','He knows the way home even for those lost to the void.']];
 const shots=[['Legião do Firmamento','Host of Heaven'],['Forja das Cinzas','Ashen Forge'],['Lua de Absinto','Wormwood Moon'],['Câmara secreta','Secret chamber'],['Bosque Lunar','Moonlit Grove'],['O mercador','The merchant']];
 const notes201=["Escolha um dos dois caminhos da habilidade de cada guardião no nível 4 e aprimore-o no nível 9. A 2.0.1 corrige os marcadores dos eventos no Tab, o crédito dos abates em grupo, a fase Eclipse dos chefes e as recompensas do infinito após a vitória. Aperte C para recolher ou reabrir as cartas durante o combate. A preparação das atualizações de rede ficou mais leve para grupos próximos. Todos na sala devem usar a versão 2.0.1.", "Choose one of two skill paths for each guardian at level 4 and upgrade it at level 9. Version 2.0.1 fixes event markers on the Tab map, shared kill credit, the Eclipse boss phase and endless rewards after victory. Press C to hide or show cards during combat. Nearby teammates now share more of the host’s networking work. Everyone in the room must use version 2.0.1."];
 const notes1130=["Lendas da Fenda traz oito guardiões para desbloquear individualmente. Procure a coroa da Princesa nos baús e consulte as pistas na aba Relíquias do Códice. As descobertas ficam salvas mesmo na derrota. Na Maestria, use Rift Shards para comprar melhorias permanentes para cada guardião. Para jogar em grupo, todos devem atualizar para a 1.13.0 pelo menu principal ou baixar o pacote da sua plataforma.", "Legends of the Rift introduces eight guardians to unlock individually. Find the Princess’s crown in chests and look for hints under Relics in the Codex. Discoveries persist even after defeat. Spend Rift Shards in Guardian mastery to buy permanent upgrades for each guardian. For co-op, everyone should update to 1.13.0 from the main menu or download the package for their platform."];
@@ -34,14 +40,14 @@ const t=a=>a[lang], audio=$('audio');
 function button(parent,handler){
  const b=document.createElement('button');b.onclick=handler;$(parent).append(b);return b;
 }
-const labels={sound:['Tocar música','Play music'],seek:['Posição','Seek'],tracks:['Faixa','Track'],prevSong:['Faixa anterior','Previous track'],nextSong:['Próxima faixa','Next track'],back:['Anterior','Previous'],next:['Próxima','Next'],expand:['Ampliar captura','Expand screenshot'],lang:['Mudar idioma','Change language']};
+const labels={zoomPreview:["Ampliar prévia da evolução","Expand skill preview"],sound:['Tocar música','Play music'],seek:['Posição','Seek'],tracks:['Faixa','Track'],prevSong:['Faixa anterior','Previous track'],nextSong:['Próxima faixa','Next track'],back:['Anterior','Previous'],next:['Próxima','Next'],expand:['Ampliar captura','Expand screenshot'],lang:['Mudar idioma','Change language']};
 const icons=heroes.map((h,i)=>{
  const b=button('roster',()=>choose(i));
  b.innerHTML='<span class="sprite"></span>';
- b.style.setProperty('--row',100*i/17+'%');
+ b.style.setProperty('--row',100*i/(heroes.length-1)+'%');
  b.onkeydown=e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-  const n=(i+(e.key==='ArrowLeft'?17:1))%18;
+  const n=(i+heroes.length+(e.key==='ArrowLeft'?-1:1))%heroes.length;
   icons[n].focus();choose(n);
  };
  return b;
@@ -52,10 +58,11 @@ function choose(i){
   b.classList.toggle('selected',n===i);b.setAttribute('aria-pressed',n===i);
   b.title=t(heroes[n].name);b.setAttribute('aria-label',b.title);
  });
- $('stage').style.backgroundPosition=(i%4*100/3)+'% '+(Math.floor(i/4)*25)+'%';
- $('fighter').style.setProperty('--row',i*100/17+'%');
+ $('stage').style.backgroundPosition=(i%4*100/3)+'% '+(Math.floor(i/4)*100/(Math.ceil(heroes.length/4)-1))+'%';
+ $('fighter').style.setProperty('--row',i*100/(heroes.length-1)+'%');
  for(const [key,value] of Object.entries({name:h.name,skill:h.bio,role:h.role,story:lore[i],ability:h.power,ult:h.ult,place:h.place}))$(key).textContent=t(value);
- $('count').textContent=String(i+1).padStart(2,'0')+' / 18';
+ $('count').textContent=String(i+1).padStart(2,'0')+' / '+heroes.length;
+ $('pathA').textContent=t(h.paths[0]);$('pathB').textContent=t(h.paths[1]);
  playback();
 }
 setInterval(()=>{
@@ -85,7 +92,11 @@ function show(i){
 }
 $('back').onclick=()=>show(shot-1);$('next').onclick=()=>show(shot+1);
 $('expand').onclick=()=>{$('viewer').showModal();show(shot)};
-$('viewer').onkeydown=e=>{if(e.key==='ArrowRight')show(shot+1);if(e.key==='ArrowLeft')show(shot-1)};
+$('zoomPreview').onclick=()=>{
+ $('large').src=$('choiceArt').src;$('large').alt=$('choiceArt').alt;
+ $('viewer').showModal();
+};
+$('viewer').onkeydown=e=>{if($('large').src===$('choiceArt').src)return;if(e.key==='ArrowRight')show(shot+1);if(e.key==='ArrowLeft')show(shot-1)};
 $('help').onclick=()=>$('install').showModal();
 all('dialog').forEach(d=>{d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}});
 const songFor=i=>i+1+(i>=12?1:0);
@@ -106,7 +117,8 @@ function playback(){
  document.body.classList.toggle('playing',active);
 }
 function listen(n,force=false){
- n=(n+20)%20;
+ const total=$('tracks').options.length;
+ n=(n+total)%total;
  $('error').textContent='';
  if(n===song&&audio.src&&!force&&!audio.paused){audio.pause();return}
  if(n!==song||!audio.src||force){song=n;audio.src='music/'+(song+1)+'.mp3';$('tracks').value=song;$('seek').value=0}
@@ -121,6 +133,7 @@ $('prevSong').onclick=()=>listen(song-1,true);$('nextSong').onclick=()=>listen(s
 $('tracks').onchange=e=>listen(Number(e.target.value),true);
 function updates(){
  const list=releases.length?releases:[{tag_name:'v2.0.1'}];
+ $('preview').hidden=list[0].tag_name!=='v2.0.1';
  $('updates').replaceChildren();
  list.slice(0,6).forEach((r,i)=>{
   const box=document.createElement('details'),heading=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');
@@ -131,7 +144,10 @@ function updates(){
  });
 }
 function language(n){
- lang=n;document.documentElement.lang=n?'en':'pt-BR';
+ lang=n;
+ $('choiceArt').src=n?'assets/evolution-202-en.png':'assets/evolution-202.png';
+ $('choiceArt').alt=t(['Falange ou Aríete','Phalanx or Ram']);
+ document.documentElement.lang=n?'en':'pt-BR';
  document.title=t(['Riftbound • Roguelite cooperativo','Riftbound • Co-op roguelite']);
  $('language').textContent=n?'EN':'PT';$('lang').firstElementChild.classList.toggle('us',!!n);
  all('[data-en]').forEach(el=>{el.dataset.pt??=el.textContent;el.textContent=n?el.dataset.en:el.dataset.pt});

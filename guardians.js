@@ -18,12 +18,22 @@ const heroes=[
    "Jade Aegis"
   ],
   "power": [
-   "Onda de choque e proteção para aliados próximos.",
-   "Release a shockwave and shield nearby allies."
+   "Protege a equipe. Seis muralhas avançam e se fecham sobre a horda.",
+   "Shield the team. Six walls expand and close in on the horde."
   ],
   "place": [
    "Muralhas de Jade",
    "Jade Ramparts"
+  ],
+  "paths": [
+   [
+    "Falange",
+    "Phalanx"
+   ],
+   [
+    "Aríete",
+    "Ram"
+   ]
   ]
  },
  {
@@ -37,20 +47,30 @@ const heroes=[
    "Artillery"
   ],
   "bio": [
-   "Explode brasas à distância. A habilidade descarrega todo o calor acumulado em volta do personagem.",
-   "Detonate embers at range. Your skill releases all stored heat around you."
+   "Acumule calor. E abre fendas de fogo. Com mais calor, surgem mais fendas.",
+   "Build heat. E splits the ground with fire. More heat opens more fissures."
   ],
   "ult": [
    "Sol Cadente",
    "Falling Sun"
   ],
   "power": [
-   "Um sol explode sobre o alvo e deixa fogo no chão.",
-   "A sun explodes over the target, setting the ground ablaze."
+   "Meteoros riscam o chão. O sol desaba em dez labaredas.",
+   "Meteors scorch the ground. The sun bursts into ten jets of fire."
   ],
   "place": [
    "Caldeira Solar",
    "Solar Caldera"
+  ],
+  "paths": [
+   [
+    "Asas de cinza",
+    "Ashen wings"
+   ],
+   [
+    "Sol partido",
+    "Split sun"
+   ]
   ]
  },
  {
@@ -72,12 +92,22 @@ const heroes=[
    "Crypt Legion"
   ],
   "power": [
-   "Ergue seis esqueletos e amaldiçoa a horda.",
-   "Raise six skeletons and curse the horde."
+   "Seis guardas ligam suas almas à sua e açoitam inimigos próximos.",
+   "Six guards tether their souls to yours and lash nearby enemies."
   ],
   "place": [
    "Cripta das Almas",
    "Crypt of Souls"
+  ],
+  "paths": [
+   [
+    "Ossuário",
+    "Ossuary"
+   ],
+   [
+    "Tributo de almas",
+    "Soul tithe"
+   ]
   ]
  },
  {
@@ -91,20 +121,30 @@ const heroes=[
    "Assassin"
   ],
   "bio": [
-   "Abates formam combos que ampliam o dano. Crie um eco que repete golpes próximos.",
-   "Chain kills to increase damage. Summon an echo that repeats nearby strikes."
+   "Abates aumentam o combo. E avança e deixa um eco que atravessa inimigos.",
+   "Kills build combo. E blinks ahead and leaves an echo that cuts through foes."
   ],
   "ult": [
    "Dança do Vazio",
    "Void Dance"
   ],
   "power": [
-   "Salta entre vítimas sem deixar o ponto de partida.",
-   "Leap between foes and return to your starting point."
+   "O eco salta entre alvos. Ao voltar, repete todos os cortes de uma vez.",
+   "An echo jumps between foes. Its return links every cut back to you."
   ],
   "place": [
    "Portal do Crepúsculo",
    "Twilight Gate"
+  ],
+  "paths": [
+   [
+    "Passo fantasma",
+    "Ghost step"
+   ],
+   [
+    "Execução",
+    "Execution"
+   ]
   ]
  },
  {
@@ -126,12 +166,22 @@ const heroes=[
    "Orbital Siege"
   ],
   "power": [
-   "Três canhões bombardeiam os inimigos próximos.",
-   "Three cannons bombard nearby foes."
+   "Três canhões cercam a área e concentram fogo no ponto travado.",
+   "Three cannons fence off the area and converge on a locked point."
   ],
   "place": [
    "Fundição de Cobre",
    "Copper Foundry"
+  ],
+  "paths": [
+   [
+    "Trilho magnético",
+    "Magnetic rail"
+   ],
+   [
+    "Bateria auxiliar",
+    "Auxiliary battery"
+   ]
   ]
  },
  {
@@ -153,12 +203,22 @@ const heroes=[
    "Divine Dawn"
   ],
   "power": [
-   "Restaura a equipe e reanima aliados próximos.",
-   "Heal the team and revive nearby allies."
+   "Cura e reanima aliados próximos. A cura excedente fortalece os raios.",
+   "Heal and revive nearby allies. Excess healing powers their rays."
   ],
   "place": [
    "Catedral da Aurora",
    "Cathedral of Dawn"
+  ],
+  "paths": [
+   [
+    "Santuário",
+    "Sanctuary"
+   ],
+   [
+    "Juízo",
+    "Judgment"
+   ]
   ]
  },
  {
@@ -172,20 +232,30 @@ const heroes=[
    "Marksman"
   ],
   "bio": [
-   "Dispare, recarregue e alterne para munição especial que atravessa inimigos.",
-   "Shoot, reload and switch to special rounds that pierce enemies."
+   "E recarrega, ricocheteia entre até seis alvos e ativa munição perfurante.",
+   "E reloads, bounces a shot across up to six targets and activates piercing ammo."
   ],
   "ult": [
    "Último Duelo",
    "Last Duel"
   ],
   "power": [
-   "Doze tiros rápidos priorizam o alvo mais próximo.",
-   "Fire twelve rapid shots at the nearest target first."
+   "Marca até seis alvos e dispara seis tiros perfurantes em sequência.",
+   "Mark up to six targets, then fire six piercing shots in sequence."
   ],
   "place": [
    "Desfiladeiro Rubro",
    "Crimson Gorge"
+  ],
+  "paths": [
+   [
+    "Chumbo grosso",
+    "Buckshot"
+   ],
+   [
+    "Bala de prata",
+    "Silver bullet"
+   ]
   ]
  },
  {
@@ -199,20 +269,30 @@ const heroes=[
    "Control"
   ],
   "bio": [
-   "Seus golpes desaceleram inimigos e acumulam fragmentos. Gaste-os para abrir uma zona temporal.",
-   "Hits slow enemies and build up shards. Spend them to open a time field."
+   "Acumule fragmentos. E desacelera a horda e rebobina a posição de inimigos comuns.",
+   "Build shards. E slows the horde and rewinds regular enemies to earlier positions."
   ],
   "ult": [
    "Hora Zero",
    "Zero Hour"
   ],
   "power": [
-   "Congela a horda e reinicia habilidades próximas.",
-   "Freeze the horde and refresh nearby skills."
+   "Congela e repete parte do dano sofrido. Reinicia habilidades e esquivas próximas.",
+   "Freeze foes and echo part of the damage taken. Reset nearby skills and dashes."
   ],
   "place": [
    "Torre das Horas",
    "Tower of Hours"
+  ],
+  "paths": [
+   [
+    "Hora zero",
+    "Zero hour"
+   ],
+   [
+    "Segundo perdido",
+    "Lost second"
+   ]
   ]
  },
  {
@@ -226,20 +306,30 @@ const heroes=[
    "Precision"
   ],
   "bio": [
-   "Dispara contra vários alvos. E faz chover flechas sobre o alvo ou à sua frente.",
-   "Hits multiple targets. Press E to rain arrows on your target or straight ahead."
+   "Dispara contra vários alvos. E alterna fileiras de flechas em duas direções.",
+   "Hits multiple targets. E alternates arrow volleys in two directions."
   ],
   "ult": [
    "Chuva Astral",
    "Astral Rain"
   ],
   "power": [
-   "Uma tempestade de flechas segue o alvo.",
-   "A storm of arrows follows your target."
+   "Flechas seguem a presa. As estrelas convergem na última salva.",
+   "Arrows track prey. The stars converge on the final volley."
   ],
   "place": [
    "Mata do Poente",
    "Sunset Woods"
+  ],
+  "paths": [
+   [
+    "Flechas de geada",
+    "Frost arrows"
+   ],
+   [
+    "Perfuração",
+    "Piercer"
+   ]
   ]
  },
  {
@@ -261,12 +351,22 @@ const heroes=[
    "Ancient Forest"
   ],
   "power": [
-   "Raízes imobilizam a horda e curam aliados.",
-   "Roots trap the horde and heal allies."
+   "Raízes crescem e se ramificam, prendendo inimigos e curando aliados.",
+   "Roots grow and branch out, trapping foes and healing allies."
   ],
   "place": [
    "Jardim dos Esporos",
    "Spore Garden"
+  ],
+  "paths": [
+   [
+    "Cerca viva",
+    "Hedgerow"
+   ],
+   [
+    "Primavera",
+    "Springtime"
+   ]
   ]
  },
  {
@@ -280,20 +380,30 @@ const heroes=[
    "Melee"
   ],
   "bio": [
-   "Golpeia ao redor e fica mais forte ao perder vida. E gira os machados e drena vida em movimento.",
-   "Strikes nearby foes and grows stronger as HP drops. Press E to spin axes and drain life on the move."
+   "Golpes mais fortes com pouca vida. E alterna cortes de machado e drena vida.",
+   "Hit harder at low HP. E alternates axe sweeps and drains life."
   ],
   "ult": [
    "Ira dos Titãs",
    "Titan's Wrath"
   ],
   "power": [
-   "Machados giratórios drenam vida ao seu redor.",
-   "Spinning axes drain life around you."
+   "Dois machados retornam até você. A volta causa mais dano e cura.",
+   "Two axes return to you. Their return deals more damage and heals more."
   ],
   "place": [
    "Vale da Fúria",
    "Valley of Fury"
+  ],
+  "paths": [
+   [
+    "Carnificina",
+    "Carnage"
+   ],
+   [
+    "Ruptura",
+    "Rupture"
+   ]
   ]
  },
  {
@@ -315,12 +425,22 @@ const heroes=[
    "Storm's Judgment"
   ],
   "power": [
-   "Relâmpagos atingem até seis alvos por pulso.",
-   "Lightning hits up to six targets per pulse."
+   "Relâmpagos saltam entre alvos e deixam condutores ligados a você.",
+   "Lightning leaps between foes and leaves conductors that arc back to you."
   ],
   "place": [
    "Picos da Tormenta",
    "Storm Peaks"
+  ],
+  "paths": [
+   [
+    "Para-raios",
+    "Lightning rod"
+   ],
+   [
+    "Ciclone",
+    "Cyclone"
+   ]
   ]
  },
  {
@@ -334,20 +454,30 @@ const heroes=[
    "Lunar hexes"
   ],
   "bio": [
-   "Cada 3º feitiço explode. E cria um caldeirão que desacelera e corrói grupos.",
-   "Every third spell bursts. E brews a cauldron that slows and corrodes groups."
+   "O 3º feitiço explode. E traça um selo giratório que fere e desacelera nas linhas.",
+   "Every third spell explodes. E draws a rotating sigil whose lines damage and slow foes."
   ],
   "ult": [
    "Lua de Absinto",
    "Wormwood Moon"
   ],
   "power": [
-   "Uma lua amaldiçoa a área e explode no fim.",
-   "A moon curses the area and detonates at the end."
+   "Costura inimigos com um fio maldito e rompe o feitiço em sete pontas.",
+   "Bind foes with a cursed thread, then break the spell into seven spikes."
   ],
   "place": [
    "Brejo das Velas",
    "Candlefen"
+  ],
+  "paths": [
+   [
+    "Maldição",
+    "Hex"
+   ],
+   [
+    "Fogo-fátuo",
+    "Wisp"
+   ]
   ]
  },
  {
@@ -361,20 +491,30 @@ const heroes=[
    "Rhythm and healing"
   ],
   "bio": [
-   "O 4º acorde cura aliados próximos. E toca ondas que aceleram a recarga de habilidades.",
-   "Every fourth chord heals nearby allies. E plays waves that speed up skill recovery."
+   "O 4º acorde cura. E acelera recargas e lança ondas em leque, mais amplas a cada 4 pulsos.",
+   "Every fourth chord heals. E speeds up cooldowns and fans out wider waves every fourth beat."
   ],
   "ult": [
    "Grande Bis",
    "Grand Encore"
   ],
   "power": [
-   "Três refrões curam e restauram a esquiva do grupo próximo.",
-   "Three choruses heal and refresh nearby allies' dashes."
+   "Deixa três ecos que repetem acordes. Cada refrão cura e restaura a esquiva.",
+   "Leave three echoes that repeat chords. Each chorus heals and resets dashes."
   ],
   "place": [
    "Palco das Marés",
    "Tidal Stage"
+  ],
+  "paths": [
+   [
+    "Acorde maior",
+    "Major chord"
+   ],
+   [
+    "Contratempo",
+    "Offbeat"
+   ]
   ]
  },
  {
@@ -388,20 +528,30 @@ const heroes=[
    "Blade and valor"
   ],
   "bio": [
-   "O 3º corte varre a área. E avança e emite ondas de choque com a espada.",
-   "Every third swing sweeps the area. E lunges and unleashes sword shockwaves."
+   "O 3º golpe varre a área. E avança e alterna cortes em cruz e em X.",
+   "Every third hit sweeps the area. E lunges and alternates straight and diagonal crosses."
   ],
   "ult": [
    "Lâminas da Alvorada",
    "Dawn Blades"
   ],
   "power": [
-   "Duas espadas orbitam o herói e cortam os inimigos.",
-   "Twin swords orbit the hero and cut through enemies."
+   "Espadas giram e lançam três estocadas a partir do seu rastro.",
+   "Spinning blades launch three thrusts from your trail."
   ],
   "place": [
    "Bastião Celeste",
    "Sky Bastion"
+  ],
+  "paths": [
+   [
+    "Excalibur",
+    "Excalibur"
+   ],
+   [
+    "Juramento",
+    "Oath"
+   ]
   ]
  },
  {
@@ -415,20 +565,30 @@ const heroes=[
    "Blood and risk"
   ],
   "bio": [
-   "Golpes mais fortes com pouca vida. E sacrifica 12% da vida atual para drenar inimigos.",
-   "Low health empowers hits. E sacrifices 12% of current health to drain enemies."
+   "Com pouca vida, cause mais dano. E sacrifica 12% da vida atual e drena até cinco alvos.",
+   "Deal more damage at low HP. E spends 12% of current HP and drains up to five foes."
   ],
   "ult": [
    "Boca do Abismo",
    "Abyssal Maw"
   ],
   "power": [
-   "Atrai inimigos comuns e devora a vida dos alvos próximos.",
-   "Pulls in lesser foes and devours nearby enemies' life."
+   "Atrai inimigos entre mandíbulas que drenam vida ao se fechar.",
+   "Pull enemies between jaws that drain life as they snap shut."
   ],
   "place": [
    "Fosso Escarlate",
    "Scarlet Pit"
+  ],
+  "paths": [
+   [
+    "Abismo",
+    "Abyss"
+   ],
+   [
+    "Forno infernal",
+    "Hellfire"
+   ]
   ]
  },
  {
@@ -442,20 +602,30 @@ const heroes=[
    "Crystals and protection"
   ],
   "bio": [
-   "Cristais ricocheteiam entre três alvos. E cria um jardim que protege aliados e retarda inimigos.",
-   "Crystals bounce across three foes. E grows a garden that shields allies and slows foes."
+   "Cristais ricocheteiam. E protege aliados e traça uma estrela que retarda inimigos.",
+   "Crystals bounce. E protects allies and traces a star that slows foes."
   ],
   "ult": [
    "Corte das Rosas",
    "Court of Roses"
   ],
   "power": [
-   "Pétalas em expansão protegem o grupo em cada floração.",
-   "Expanding petals shield the party with each bloom."
+   "Planta rosas junto a aliados feridos. Os espinhos protegem e florescem.",
+   "Plant roses near hurt allies. Thorns protect them and burst into bloom."
   ],
   "place": [
    "Palácio de Vidro",
    "Glass Palace"
+  ],
+  "paths": [
+   [
+    "Guarda real",
+    "Royal guard"
+   ],
+   [
+    "Coroa de vidro",
+    "Glass crown"
+   ]
   ]
  },
  {
@@ -469,20 +639,252 @@ const heroes=[
    "Lance and protection"
   ],
   "bio": [
-   "A lança perfura em linha e se alarga no 3º golpe. E protege quem tem menos vida dentro do halo.",
-   "Pierce foes in a line, wider every third hit. E guards the ally with the lowest health in the halo."
+   "A lança perfura. E protege o aliado mais ferido e dispara três lanças a partir dele.",
+   "Your lance pierces. E shields the most wounded ally and fires three lances from them."
   ],
   "ult": [
    "Legião do Firmamento",
    "Host of Heaven"
   ],
   "power": [
-   "Doze lanças celestes caem ao seu redor em espiral.",
-   "Twelve heavenly spears fall around you in a spiral."
+   "Protege o aliado mais ferido e cruza duas asas de luz sobre o alvo.",
+   "Shield the most injured ally and cross two wings of light over the target."
   ],
   "place": [
    "Sétimo Céu",
    "Seventh Heaven"
+  ],
+  "paths": [
+   [
+    "Aurora",
+    "Dawn"
+   ],
+   [
+    "Serafim",
+    "Seraph"
+   ]
+  ]
+ },
+ {
+  "id": "samurai",
+  "name": [
+   "Samurai",
+   "Samurai"
+  ],
+  "role": [
+   "Katana e precisão",
+   "Katana and precision"
+  ],
+  "bio": [
+   "Cada 3º corte é duplo. E atravessa a horda e detona o rastro.",
+   "Every third cut strikes twice. E dashes through foes, then detonates the trail."
+  ],
+  "ult": [
+   "Mil Folhas",
+   "Thousand Leaves"
+  ],
+  "power": [
+   "Corta alvos em câmera lenta e rompe as marcas no último golpe.",
+   "Cuts targets in slow motion and shatters the marks on the last strike."
+  ],
+  "place": [
+   "Ponte das Cerejeiras",
+   "Cherry Bridge"
+  ],
+  "paths": [
+   [
+    "Iaijutsu",
+    "Iaijutsu"
+   ],
+   [
+    "Lótus",
+    "Lotus"
+   ]
+  ]
+ },
+ {
+  "id": "vampire",
+  "name": [
+   "Vampiro",
+   "Vampire"
+  ],
+  "role": [
+   "Sangue e drenagem",
+   "Blood and drain"
+  ],
+  "bio": [
+   "Gasta vida para atacar e drena no 3º golpe. E vira um enxame de morcegos.",
+   "Spends health to attack and drains on hit three. E becomes a swarm of bats."
+  ],
+  "ult": [
+   "Eclipse de Sangue",
+   "Blood Eclipse"
+  ],
+  "power": [
+   "Conecta inimigos por veias de sangue e recupera vida a cada pulso.",
+   "Links enemies with blood vessels and restores health each pulse."
+  ],
+  "place": [
+   "Salão da Lua Rubra",
+   "Blood Moon Hall"
+  ],
+  "paths": [
+   [
+    "Banquete",
+    "Feast"
+   ],
+   [
+    "Enxame",
+    "Swarm"
+   ]
+  ]
+ },
+ {
+  "id": "dragon",
+  "name": [
+   "Dragonesa",
+   "Dragoness"
+  ],
+  "role": [
+   "Garras e fogo",
+   "Claws and fire"
+  ],
+  "bio": [
+   "Garras acumulam calor para cuspir fogo. E voa e mergulha sobre a presa.",
+   "Claws build heat for fire breath. E takes flight and dives onto prey."
+  ],
+  "ult": [
+   "Matriarca de Cinzas",
+   "Ash Matriarch"
+  ],
+  "power": [
+   "Assume a forma de dragão. Mire o sopro com o botão direito.",
+   "Transform into a dragon. Aim the breath with the right mouse button."
+  ],
+  "place": [
+   "Caldeira dos Dragões",
+   "Dragon Caldera"
+  ],
+  "paths": [
+   [
+    "Sopro vulcânico",
+    "Volcanic breath"
+   ],
+   [
+    "Escamas de ferro",
+    "Iron scales"
+   ]
+  ]
+ },
+ {
+  "id": "pirate",
+  "name": [
+   "Pirata",
+   "Pirate"
+  ],
+  "role": [
+   "Tiros e explosivos",
+   "Shots and explosives"
+  ],
+  "bio": [
+   "Salvas rendem moedas. E arma três barris que explodem em cadeia ao atirar.",
+   "Volleys earn coins. E sets three barrels. Shoot to start a chain reaction."
+  ],
+  "ult": [
+   "Maré Fantasma",
+   "Ghost Tide"
+  ],
+  "power": [
+   "Um navio atravessa o combate disparando salvas de canhão alternadas.",
+   "A ghost ship sails across the fight firing alternating broadsides."
+  ],
+  "place": [
+   "Baía dos Espectros",
+   "Phantom Bay"
+  ],
+  "paths": [
+   [
+    "Bordada",
+    "Broadside"
+   ],
+   [
+    "Arpões",
+    "Harpoons"
+   ]
+  ]
+ },
+ {
+  "id": "pharaoh",
+  "name": [
+   "Faraó",
+   "Pharaoh"
+  ],
+  "role": [
+   "Maldições e areia",
+   "Curses and sand"
+  ],
+  "bio": [
+   "Três selos detonam a maldição. E ergue muralhas que prendem a horda.",
+   "Three seals trigger a curse. E raises walls that trap the horde."
+  ],
+  "ult": [
+   "Olho do Sol",
+   "Eye of the Sun"
+  ],
+  "power": [
+   "Uma pirâmide canaliza raios solares que convergem sobre os inimigos.",
+   "A pyramid channels solar rays that converge on enemies."
+  ],
+  "place": [
+   "Necrópole Solar",
+   "Solar Necropolis"
+  ],
+  "paths": [
+   [
+    "Sarcófago",
+    "Sarcophagus"
+   ],
+   [
+    "Praga",
+    "Plague"
+   ]
+  ]
+ },
+ {
+  "id": "riftkeeper",
+  "name": [
+   "Guardião das Fendas",
+   "Riftkeeper"
+  ],
+  "role": [
+   "Portais e travessia",
+   "Portals and transit"
+  ],
+  "bio": [
+   "E cria portais. G atravessa. Ataques ecoam na saída. T abre passagem até aliados.",
+   "E links portals. G travels. Shots echo at the exit. T opens a path to allies."
+  ],
+  "ult": [
+   "Confluência",
+   "Confluence"
+  ],
+  "power": [
+   "Abre portais junto aos aliados por 12 s. Use G para se reunir. Raios cruzam as fendas.",
+   "Opens portals by allies for 12s. Use G to regroup. Beams cross the rifts."
+  ],
+  "place": [
+   "Limite do Vazio",
+   "Void Frontier"
+  ],
+  "paths": [
+   [
+    "Horizonte",
+    "Horizon"
+   ],
+   [
+    "Fratura",
+    "Fracture"
+   ]
   ]
  }
 ];

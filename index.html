@@ -6,13 +6,13 @@
 <meta name="description" content="Atravesse a fenda com até 8 jogadores. Baixe Riftbound para Windows e macOS, escolha entre 24 guardiões e ouça a trilha sonora.">
 <meta property="og:title" content="Riftbound • Roguelite cooperativo">
 <meta property="og:image" content="https://juancjguerrero.github.io/Riftbound-Downloads/assets/portal.png">
-<meta name="theme-color" content="#0a0d1e"><link rel="icon" href="assets/mark.svg">
+<meta name="theme-color" content="#0a0d1e"><link rel="icon" href="assets/riftbound.png">
 <link rel="preload" href="assets/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css"><script defer src="guardians.js"></script><script defer src="app.js?v=201"></script>
+<link rel="stylesheet" href="style.css?v=202a"><script defer src="guardians.js?v=202a"></script><script defer src="app.js?v=202a"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#inicio"><img src="assets/mark.svg" width="35" height="35" alt="">RIFTBOUND</a>
+<a class="brand" href="#inicio"><img src="assets/riftbound.png" width="35" height="35" alt="">RIFTBOUND</a>
 <nav id="links"><a href="#inicio" data-en="Game">O jogo</a><a href="#guardioes" data-en="Guardians">Guardiões</a><a href="#galeria" data-en="Gallery">Galeria</a><a href="#coop">Multiplayer</a><a href="#novidades" data-en="Updates">Novidades</a></nav>
 <div class="actions"><button id="sound" aria-label="Tocar música" title="Tocar música"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path id="waves" d="M16 9l6 6m0-6-6 6"/></svg></button>
 <button id="lang" aria-label="Change language"><span class="flag"></span><span id="language">PT</span><span class="down"></span></button>
@@ -44,6 +44,7 @@
 <div class="copy" aria-live="polite">
 <div class="sup"><span id="role"></span><span id="count"></span></div>
 <h3 id="name"></h3><p id="story"></p><p id="skill"></p>
+<div class="paths"><span data-en="Skill paths">Evoluções</span><strong id="pathA"></strong><i>◆</i><strong id="pathB"></strong></div>
 <div class="ultimate"><kbd>T</kbd><div><b id="ult"></b><p id="ability"></p></div></div>
 <button class="textbtn" id="theme"><span>♫</span> <span data-en="Play theme">Ouvir tema</span></button>
 </div></div>
@@ -57,7 +58,7 @@
 <section class="wrap zone" id="trilha">
 <h2 data-en="Original soundtrack">Trilha sonora</h2>
 <div class="player frame">
-<span class="vinyl"><img src="assets/mark.svg" alt="" width="42"></span>
+<span class="vinyl"><img src="assets/riftbound.png" alt="" width="42"></span>
 <div class="track"><select id="tracks" aria-label="Faixa"></select><div class="timeline"><input type="range" id="seek" value="0" min="0" max="1000" aria-label="Posição"><span id="clock">0:00</span></div></div>
 <div class="controls"><button id="prevSong" aria-label="Anterior">◀</button><button id="play" aria-label="Tocar">▶</button><button id="nextSong" aria-label="Próxima">▶</button></div>
 <audio id="audio" preload="none"></audio></div><div id="error" role="status"></div>
@@ -70,11 +71,20 @@
 <details><summary data-en="Connect over the internet">Jogar pela internet</summary><p data-en="Use a shared virtual network or a UDP tunnel such as Playit.gg. On the host computer, point a one-port UDP tunnel at 127.0.0.1:28970. Keep the agent running and create a room with a code. Friends join by IP using the tunnel’s public address and port, then enter the room code.">Use uma rede virtual compartilhada ou um túnel UDP como o Playit.gg. No computador do anfitrião, aponte um túnel UDP de uma porta para 127.0.0.1:28970. Mantenha o agente aberto e crie uma sala com código. Os convidados usam Entrar por IP com o endereço público e a porta do túnel e informam o código da sala.</p></details></div>
 </section>
 <section class="wrap zone" id="novidades"><h2 data-en="Updates">Novidades</h2>
+<article id="preview" class="frame">
+<div><span class="kicker" data-en="In development">Em desenvolvimento</span>
+<h3 data-en="2.0.2 · Skill paths">2.0.2 · Evoluções</h3>
+<p data-en="Choose your path at level 12 and upgrade it at level 24. The upgrade adds 25% damage, down from 50%. Each fusion adds 5% instead of 10%.">Escolha seu caminho no nível 12 e aprimore a evolução no nível 24. O bônus de dano do segundo estágio cai de 50% para 25%. Cada fusão passa a dar 5% em vez de 10%.</p>
+<p data-en="After casting your ultimate, its charge stays at 0% until the cooldown ends. Kills and rewards during that time grant no charge.">Ao usar a suprema, a carga fica em 0% até o fim da recarga. Abates e recompensas nesse intervalo não acumulam porcentagem.</p>
+<a class="textbtn" href="#inicio" data-en="Available now · v2.0.1 ↑">Disponível agora · v2.0.1 ↑</a></div>
+<div><button id="zoomPreview"><img id="choiceArt" loading="lazy" width="1920" height="1080" src="assets/evolution-202.png" alt="Riftbound 2.0.2 · Falange / Aríete"></button>
+<div class="badgeNote"><img src="assets/riftbound.png" width="32" height="32" alt=""><span data-en="New game icon on Windows and macOS">Novo ícone do jogo no Windows e no macOS</span></div></div>
+</article>
 <div class="guide" id="updates"></div>
 <a class="more" href="https://github.com/JuanCJGuerrero/Riftbound-Downloads/releases" data-en="All releases on GitHub ↗">Todas as versões no GitHub ↗</a>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#inicio"><img src="assets/mark.svg" width="30" alt="">RIFTBOUND</a><a href="#trilha" data-en="Soundtrack">Trilha sonora</a><a href="#inicio" data-en="Back to top ↑">Voltar ao topo ↑</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#inicio"><img src="assets/riftbound.png" width="30" alt="">RIFTBOUND</a><a href="#trilha" data-en="Soundtrack">Trilha sonora</a><a href="#inicio" data-en="Back to top ↑">Voltar ao topo ↑</a></div></footer>
 <dialog id="install"><button class="close" aria-label="Fechar">×</button><h3 data-en="How to install">Como instalar</h3><b>Windows x64</b><p data-en="Extract the entire ZIP and open Riftbound.exe.">Extraia todo o ZIP e abra Riftbound.exe.</p><b>macOS Universal</b><p data-en="Extract the ZIP and open Riftbound.app on Intel or Apple Silicon. This build is ad hoc signed, not notarized by Apple. macOS may block it.">Extraia o ZIP e abra Riftbound.app em Macs Intel ou Apple Silicon. A versão tem assinatura ad hoc, sem notarização da Apple. O macOS pode bloquear a abertura.</p><p data-en="Godot is not required.">Não é preciso instalar o Godot.</p></dialog>
 <dialog id="viewer"><button class="close" aria-label="Fechar">×</button><img id="large" alt="Riftbound"></dialog>
 </body></html>
