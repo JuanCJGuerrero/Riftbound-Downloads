@@ -122,9 +122,43 @@ function listen(n,force=false){
  $('error').textContent='';
  if(n===song&&audio.src&&!force&&!audio.paused){audio.pause();return}
  if(n!==song||!audio.src||force){song=n;audio.src='music/'+(song+1)+'.mp3';$('tracks').value=song;$('seek').value=0}
+ // Some mobile browsers ignore HTMLMediaElement.volume.
+ if(!context && needsGain && window.AudioContext){
+  context=new AudioContext();
+  gain=context.createGain();
+  gain.gain.value=volume/100;
+  context.createMediaElementSource(audio).connect(gain).connect(context.destination);
+ }
+ if(context && context.state!=='running')context.resume();
  audio.play().catch(e=>{if(e.name!=='AbortError')$('error').textContent=t(['Não foi possível reproduzir esta faixa.','Could not play this track.'])});
 }
-audio.volume=.53;audio.onplay=audio.onpause=playback;audio.onended=()=>listen(song+1,true);
+const volumeSliders=all('.volume input');
+let volume=15, context, gain;
+try{
+ const saved=localStorage.getItem('rb-volume');
+ if(saved!==null && /^([0-9]{1,2}|100)$/.test(saved))volume=Number(saved);
+}catch{}
+let needsGain=false;
+try{
+ audio.volume=.15;
+ needsGain=Math.abs(audio.volume-.15)>.001;
+}catch{needsGain=true}
+function setVolume(percent){
+ volume=percent;
+ if(gain)gain.gain.value=volume/100;
+ else if(!needsGain)audio.volume=volume/100;
+ for(const slider of volumeSliders){
+  slider.value=volume;
+  slider.setAttribute('aria-valuetext',volume+'%');
+  slider.nextElementSibling.textContent=volume+'%';
+ }
+}
+setVolume(volume);
+for(const slider of volumeSliders)slider.oninput=()=>{
+ setVolume(slider.valueAsNumber);
+ try{localStorage.setItem('rb-volume',String(volume))}catch{}
+};
+audio.onplay=audio.onpause=playback;audio.onended=()=>listen(song+1,true);
 audio.ontimeupdate=()=>{const v=audio.currentTime;$('clock').textContent=Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');if(audio.duration)$('seek').value=v/audio.duration*1000};
 $('seek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/1000*audio.duration};
 $('play').onclick=$('sound').onclick=()=>listen(song);

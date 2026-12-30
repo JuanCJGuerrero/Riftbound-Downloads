@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://juancjguerrero.github.io/Riftbound-Downloads/assets/portal.png">
 <meta name="theme-color" content="#0a0d1e"><link rel="icon" href="assets/riftbound.png">
 <link rel="preload" href="assets/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=202a"><script defer src="guardians.js?v=202a"></script><script defer src="app.js?v=202a"></script>
+<link rel="stylesheet" href="style.css?v=202b"><script defer src="guardians.js?v=202a"></script><script defer src="app.js?v=202b"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -46,7 +46,8 @@
 <h3 id="name"></h3><p id="story"></p><p id="skill"></p>
 <div class="paths"><span data-en="Skill paths">Evoluções</span><strong id="pathA"></strong><i>◆</i><strong id="pathB"></strong></div>
 <div class="ultimate"><kbd>T</kbd><div><b id="ult"></b><p id="ability"></p></div></div>
-<button class="textbtn" id="theme"><span>♫</span> <span data-en="Play theme">Ouvir tema</span></button>
+<div class="theme-controls"><button class="textbtn" id="theme"><span>♫</span> <span data-en="Play theme">Ouvir tema</span></button>
+<label class="volume">Volume<input type="range" min="0" max="100" value="15" aria-label="Volume"><span aria-hidden="true">15%</span></label></div>
 </div></div>
 </section>
 <section class="wrap zone" id="galeria">
@@ -61,6 +62,7 @@
 <span class="vinyl"><img src="assets/riftbound.png" alt="" width="42"></span>
 <div class="track"><select id="tracks" aria-label="Faixa"></select><div class="timeline"><input type="range" id="seek" value="0" min="0" max="1000" aria-label="Posição"><span id="clock">0:00</span></div></div>
 <div class="controls"><button id="prevSong" aria-label="Anterior">◀</button><button id="play" aria-label="Tocar">▶</button><button id="nextSong" aria-label="Próxima">▶</button></div>
+<label class="volume">Volume<input type="range" min="0" max="100" value="15" aria-label="Volume"><span aria-hidden="true">15%</span></label>
 <audio id="audio" preload="none"></audio></div><div id="error" role="status"></div>
 </section>
 <section class="wrap zone" id="coop">

@@ -117,6 +117,16 @@ b,.textbtn,.more,summary,#tracks{font:500 20px var(--pixel);color:var(--gold)}
 #clock{font:15px var(--pixel)}
 input{width:100%;height:6px;accent-color:var(--mint)}
 .controls{gap:20px}
+.theme-controls,.volume{display:flex;align-items:center}
+.theme-controls{flex-wrap:wrap;gap:8px 20px}
+.volume{gap:10px;color:var(--cream);font:16px var(--pixel);width:min(100%,230px);flex-shrink:0}
+.volume input{flex:1;min-width:54px;height:34px;margin:0;accent-color:var(--gold)}
+.volume span{width:44px;text-align:right;color:var(--gold)}
+@media(max-width:1120px){
+ .player{flex-wrap:wrap;row-gap:12px}
+ .player .volume{margin:auto;width:min(100%,320px)}
+ .player .track{flex-basis:40%}
+}
 #play{width:50px;height:47px;clip-path:var(--cut);background:var(--gold);color:#13162a}
 #error{text-align:center;color:#ffb184}
 .paths{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:15px;font:17px var(--pixel)}
